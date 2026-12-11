@@ -32,10 +32,12 @@
     "arktype": "^2.2.10",
     "astro": "7.4.1",
     "clsx": "^2.1.1",
+    "drizzle-orm": "1.0.0-rc.6",
     "glob": "^13.0.6",
     "lucide-react": "^1.60.0",
     "mdast-util-to-string": "^4.0.0",
     "nanostores": "^0.11.4",
+    "postgres": "^4.2.0",
     "react": "^19.2.4",
     "react-dom": "^19.2.4",
     "reading-time": "^1.5.0",
@@ -47,6 +49,8 @@
     "ultrahtml": "^1.6.0"
   },
   "devDependencies": {
-    "@tailwindcss/typography": "^0.5.16"
+    "@tailwindcss/typography": "^0.5.16",
+    "drizzle-kit": "1.0.0-rc.6",
+    "supabase": "^3.5.0"
   }
 }

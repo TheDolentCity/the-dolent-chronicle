@@ -1,0 +1,42 @@
+---
+import SignupButton from "@/components/auth/SignupButton.astro";
+import UnknownUserProfile from "@/components/auth/UnknownUserProfile.astro";
+import UserProfile from "@/components/auth/UserProfile.astro";
+import CommentForm from "@/components/comments/CommentForm.astro";
+import ErrorBanner from "@/components/status/ErrorBanner.astro";
+import { getDiscordUser } from "@/lib/discord";
+import { actions } from "astro:actions";
+
+const signOutResult = Astro.getActionResult(actions.auth.signOut);
+const signInResult = Astro.getActionResult(actions.auth.signInDiscord);
+const signInResultHasValidUrl = signInResult && !signInResult.error && signInResult.data.url;
+if (signInResultHasValidUrl) {
+	return Astro.redirect(signInResult.data.url);
+}
+
+const { error, user } = await getDiscordUser(Astro.request, Astro.cookies);
+---
+
+{error ? (
+	<div class="not-prose font-semibold text-red-500">
+		<span>{error}</span>
+	</div>
+) : user ? (
+	<div class="not-prose">
+		<UserProfile username={user.full_name} avatar_url={user.avatar_url} />
+		<ErrorBanner error={signOutResult?.error?.message} />
+	</div>
+) : !signInResultHasValidUrl ? (
+	// No user and no sign in result -> not logged in yet
+	<div class="not-prose">
+		<SignupButton />
+		<ErrorBanner error={signOutResult?.error?.message} />
+	</div>
+) : (
+	<>
+		<div class="not-prose flex justify-between">
+			<UnknownUserProfile />
+			<ErrorBanner error={signOutResult?.error?.message} />
+		</div>
+	</>
+)}

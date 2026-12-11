@@ -1,11 +1,12 @@
 import { createServerClient, parseCookieHeader } from "@supabase/ssr";
 import type { AstroCookies } from "astro";
+import type { Database } from "@/types/database.types";
 
 const supabaseUrl = import.meta.env.PUBLIC_SUPABASE_URL;
 const supabasePublishableKey = import.meta.env.PUBLIC_SUPABASE_PUBLISHABLE_KEY;
 
 export function createSupabaseClient(request: Request, cookies: AstroCookies) {
-	return createServerClient(supabaseUrl, supabasePublishableKey, {
+	return createServerClient<Database>(supabaseUrl, supabasePublishableKey, {
 		cookies: {
 			getAll() {
 				return parseCookieHeader(request.headers.get("Cookie") ?? "");
@@ -24,10 +25,8 @@ export async function signInWithDiscord(
 	cookies: AstroCookies,
 ) {
 	try {
-		console.log("signInDiscord");
 		const supabase = createSupabaseClient(request, cookies);
 		const origin = new URL(request.url).origin;
-		console.log(supabase ? "supabase" : "null");
 
 		const { data, error } = await supabase.auth.signInWithOAuth({
 			provider: "discord",
@@ -35,8 +34,6 @@ export async function signInWithDiscord(
 				redirectTo: `${origin}/api/auth/callback`,
 			},
 		});
-		console.log(data);
-		console.log(error);
 
 		if (error || !data.url) {
 			console.error(error);

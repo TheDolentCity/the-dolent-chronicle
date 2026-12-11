@@ -38,7 +38,6 @@ export async function getDiscordUser(request: Request, cookies: AstroCookies) {
 	}
 
 	// Process metadata
-	console.log(user);
 	const metadata = DiscordMetadata(user.user_metadata);
 	if (metadata instanceof type.errors) {
 		console.error(metadata.summary);

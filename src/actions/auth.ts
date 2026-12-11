@@ -7,10 +7,8 @@ export const auth = {
 		accept: "form",
 		handler: async (_, context) => {
 			try {
-				console.log("signInDiscord");
 				const supabase = createSupabaseClient(context.request, context.cookies);
 				const origin = new URL(context.request.url).origin;
-				console.log(supabase ? "supabase" : "null");
 
 				const { data, error } = await supabase.auth.signInWithOAuth({
 					provider: "discord",
@@ -18,8 +16,6 @@ export const auth = {
 						redirectTo: `${origin}/api/auth/callback`,
 					},
 				});
-				console.log(data);
-				console.log(error);
 
 				if (error || !data.url) {
 					throw new ActionError({

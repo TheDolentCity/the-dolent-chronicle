@@ -1,0 +1,16 @@
+---
+import CommentForm from "@/components/comments/CommentForm.astro";
+import { getDiscordUser } from "@/lib/discord";
+
+const { error, user } = await getDiscordUser(Astro.request, Astro.cookies);
+---
+
+{user ? (
+	<div class="not-prose pt-4 pb-8">
+		<CommentForm />
+	</div>
+) : (
+	<div class="p-2 pt-4 pb-8 border border-zinc-700 bg-zinc-950">
+		<p>You must sign up or sign in to comment</p>
+	</div>
+)}

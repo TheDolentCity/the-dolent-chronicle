@@ -1,0 +1,27 @@
+---
+import UserAvatar from "@/components/auth/UserAvatar.astro";
+import { FormattedDate } from "@/components/time/FormattedDate";
+import type { Comment } from "@/lib/comments";
+
+interface Props {
+	comment: Comment;
+}
+
+const { comment } = Astro.props;
+const marginLeft = `${(comment.depth ?? 0) * 4}rem`;
+
+const name = comment.user?.full_name ?? "Unknown user";
+const createdAt = new Date(comment.created_at);
+const invalidCreatedAt = Number.isNaN(createdAt.getTime());
+---
+
+<div style={{ marginLeft }} class="flex gap-4">
+	<UserAvatar username={name} avatar_url={comment.user?.avatar_url} />
+	<div>
+		<div class="flex gap-2 items-baseline">
+			<span class="text-zinc-200">{name}</span>
+			{!invalidCreatedAt && <FormattedDate date={createdAt} className="text-xs" />}
+		</div>
+		<p>{comment?.body}</p>
+	</div>
+</div>

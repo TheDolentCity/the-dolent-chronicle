@@ -1,4 +1,11 @@
-export function FormattedDate({ date }: { date: Date }) {
+export function FormattedDate({
+	date,
+	className,
+}: {
+	date: Date;
+	className?: string | null;
+}) {
+	console.log(date);
 	const dateTime = date.toISOString();
 	const localDateTime = date.toLocaleDateString("en-us", {
 		year: "numeric",
@@ -7,7 +14,7 @@ export function FormattedDate({ date }: { date: Date }) {
 	});
 
 	return (
-		<time dateTime={dateTime} className="tabular-nums truncate">
+		<time dateTime={dateTime} className={`tabular-nums truncate ${className}`}>
 			{localDateTime}
 		</time>
 	);

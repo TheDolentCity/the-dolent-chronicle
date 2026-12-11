@@ -1,0 +1,24 @@
+---
+import Comment from "@/components/comments/Comment.astro";
+import ErrorBanner from "@/components/status/ErrorBanner.astro";
+import { getComments } from "@/lib/comments";
+
+const referer = Astro.request.headers.get("referer");
+const pathname = referer ? new URL(referer).pathname : "/";
+const { comments, error } = await getComments(Astro.request, Astro.cookies, pathname);
+const printError = error ? `Failed to fetch comments\n${error}` : null;
+---
+
+{comments ? (
+	<ul class="space-y-8">
+		{comments.map((comment) => (
+			<li>
+				<Comment comment={comment} />
+			</li>
+		))}
+	</ul>
+) : printError ? (
+	<ErrorBanner error={printError} />
+) : (
+	<div>No comments</div>
+)}
